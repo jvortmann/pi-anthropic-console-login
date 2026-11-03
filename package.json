@@ -30,5 +30,24 @@
         "@earendil-works/pi-coding-agent": {
             "optional": true
         }
-    }
+    },
+    "files": [
+        "index.ts",
+        "provider.ts",
+        "pi-version.ts",
+        "api/",
+        "models/",
+        "oauth/",
+        "!**/*.test.ts",
+        "CHANGELOG.md"
+    ],
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/jvortmann/pi-anthropic-console-login.git"
+    },
+    "homepage": "https://github.com/jvortmann/pi-anthropic-console-login#readme",
+    "bugs": {
+        "url": "https://github.com/jvortmann/pi-anthropic-console-login/issues"
+    },
+    "author": "Joao Vortmann <57185+jvortmann@users.noreply.github.com>"
 }
