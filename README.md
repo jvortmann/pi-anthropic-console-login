@@ -8,6 +8,14 @@ A [pi](https://github.com/earendil-works/pi) package that adds **Anthropic Conso
 
 ## Install
 
+From npm:
+
+```bash
+pi install npm:pi-anthropic-console-login
+```
+
+From git:
+
 ```bash
 pi install git:github.com/jvortmann/pi-anthropic-console-login
 ```

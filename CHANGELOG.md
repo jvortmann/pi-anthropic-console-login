@@ -1,5 +1,17 @@
 # Changelog
 
+## 3.3.0
+
+### Changes
+
+- Publish the package on npm. Install it with `pi install npm:pi-anthropic-console-login`
+- Ship only the files that pi loads, with the MIT license text
+- Use changelog headings that pi can read, so pi shows the changes of each update
+
+### Fixes
+
+- Give the fallback models the price and thinking settings of the built-in Anthropic models. A program that embeds pi and sent a request right after startup got a thinking budget instead of adaptive thinking
+
 ## 3.2.0
 
 ### Changes
