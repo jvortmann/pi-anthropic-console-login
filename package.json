@@ -1,6 +1,6 @@
 {
     "name": "pi-anthropic-console-login",
-    "version": "3.2.0",
+    "version": "3.3.0",
     "description": "Anthropic Console OAuth provider for pi-coding-agent. Authenticates against the Console (organization/API billing) instead of the personal claude.ai subscription.",
     "type": "module",
     "keywords": [
