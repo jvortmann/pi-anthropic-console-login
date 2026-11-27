@@ -1,6 +1,6 @@
 # Changelog
 
-## v3.2.0
+## 3.2.0
 
 ### Changes
 
@@ -8,13 +8,13 @@
 - An install from the old URL keeps working, because GitHub sends the old URL to the new repository. To move to the new URL, run `pi remove git:github.com/jvortmann/anthropic-console-login`, then the install command above
 - The provider id stays `anthropic-console`, so the login and the saved model list carry over
 
-## v3.1.3
+## 3.1.3
 
 ### Fixes
 
 - Price a reply from an Anthropic fallback model at the rate of that model. The fallback list named the `anthropic` provider, so pi priced the reply at the rate of the requested model
 
-## v3.1.2
+## 3.1.2
 
 ### Fixes
 
@@ -22,7 +22,7 @@
 - Keep the console prompt cache warm, and limit requests and images, the same way as the built-in Anthropic models
 - Apply the built-in entry to the saved catalog and to the fallback list at startup. Before this, models kept the wrong thinking settings until a network refresh ran. When that refresh failed, they kept them for the whole session
 
-## v3.1.1
+## 3.1.1
 
 ### Fixes
 
@@ -30,7 +30,7 @@
 - Send the refresh token again only when the first request did not leave the machine. A failed host lookup and a refused connection are such cases. A connection that dropped after the send spent the token, and the retry then failed with `invalid_grant`
 - A login that already fails with `invalid_grant` cannot recover. Run `/login` again
 
-## v3.1
+## 3.1.0
 
 ### Fixes
 
@@ -38,7 +38,7 @@
 - Read model pricing from pi's built-in Anthropic catalog, which covers the same model ids, so `claude-fable-5` no longer registers free of charge and `claude-sonnet-5` no longer inherits Sonnet 4.6's rates
 - Send current models adaptive thinking instead of a token budget, which is the only form they accept, and stop the `xhigh` and `max` thinking levels from silently falling back to `high`
 
-## v3.0
+## 3.0.0
 
 ### Breaking changes
 
@@ -50,13 +50,13 @@
 - Register model ids that carry only a major version, such as `claude-opus-5`, with the traits of their family instead of the conservative defaults; they previously claimed a 200k context window and reported no cost
 - Retry transient connection failures during token refresh and honor the abort signal pi supplies, so a DNS hiccup or connect timeout no longer ends the session. A refused refresh token still fails immediately
 
-## v2.0.1
+## 2.0.1
 
 ### Fixes
 
 - Persist the discovered console model catalog so it survives restarts. pi refreshes models cache-only at startup, so the catalog previously reverted to the built-in fallback list every session and enabled models such as `anthropic-console/claude-opus-5` reported "No models match pattern"
 
-## v2.0
+## 2.0.0
 
 ### Breaking changes
 
@@ -74,20 +74,20 @@
 
 - Interpolate `$ANTHROPIC_CONSOLE_API_KEY` so the environment-variable login fallback resolves the key instead of using the literal name
 
-## v1.5
+## 1.5.0
 
 ### Dependencies
 
 - Migrate npm scope from `@mariozechner` to `@earendil-works` for `pi-ai` and `pi-coding-agent` peer dependencies
 
-## v1.4
+## 1.4.0
 
 ### Refactoring
 
 - Reuse built-in Anthropic stream handler via `onPayload` hook to inject the required Claude Code identity system prompt
 - Remove custom streaming layer, message conversion, and `@anthropic-ai/sdk` dependency (~270 lines removed)
 
-## v1.3
+## 1.3.0
 
 ### Fixes
 
@@ -95,7 +95,7 @@
 - Restore custom streaming layer under dedicated `anthropic-console-api` type so it no longer overrides the global `anthropic-messages` handler
 - Re-add `@anthropic-ai/sdk` dependency (required for Claude Code identity headers and system prompt)
 
-## v1.2
+## 1.2.0
 
 ### Fixes
 
@@ -103,7 +103,7 @@
 - Remove custom streaming layer and reuse the built-in Anthropic provider
 - Remove `@anthropic-ai/sdk` dependency (no longer needed)
 
-## v1.1
+## 1.1.0
 
 ### Features
 
@@ -115,7 +115,7 @@
 
 - Modular codebase: split monolithic index.ts into `oauth/`, `models/`, `hooks/`, and `api/` modules
 
-## v1.0
+## 1.0.0
 
 Initial release of the Anthropic Console OAuth provider for pi.
 
