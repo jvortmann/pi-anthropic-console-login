@@ -16,7 +16,7 @@ import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import * as codingAgent from "@earendil-works/pi-coding-agent";
 import { getBuiltinModel } from "@earendil-works/pi-ai/providers/all";
 import { streamConsole } from "./api/stream.js";
-import { FALLBACK_MODELS, fetchModels, refreshConsoleModels } from "./models/index.js";
+import { FALLBACK_MODELS, fetchModels, refreshConsoleModels, withHostModel } from "./models/index.js";
 import { login, refreshToken } from "./oauth/index.js";
 import { requireSupportedPiVersion } from "./pi-version.js";
 import { HOST_CATALOG_PROVIDER_ID, PROVIDER_API, PROVIDER_BASE_URL, PROVIDER_ID } from "./provider.js";
@@ -33,7 +33,7 @@ export default function (pi: ExtensionAPI) {
         baseUrl: PROVIDER_BASE_URL,
         apiKey: "$ANTHROPIC_CONSOLE_API_KEY",
         api: PROVIDER_API,
-        models: FALLBACK_MODELS,
+        models: FALLBACK_MODELS.map((model) => withHostModel(model, lookupHostModel)),
         refreshModels: (context) => refreshConsoleModels(context, fetchModels, lookupHostModel),
         oauth: {
             name: "Anthropic Console account \u00b7 API usage billing",

@@ -9,6 +9,13 @@ const hostCatalog = new Map<string, Record<string, unknown>>([
             cost: { input: 10, output: 50, cacheRead: 1, cacheWrite: 12.5 },
         },
     ],
+    [
+        "claude-opus-4-7",
+        {
+            id: "claude-opus-4-7",
+            compat: { forceAdaptiveThinking: true },
+        },
+    ],
 ]);
 mock.module("@earendil-works/pi-coding-agent", () => ({ VERSION: "0.99.1" }));
 mock.module("@earendil-works/pi-ai", () => ({ streamSimple: () => undefined }));
@@ -23,6 +30,13 @@ afterEach(() => {
     globalThis.fetch = originalFetch;
 });
 
+async function registerExtension() {
+    let provider: any;
+    const { default: extension } = await import("./index.js");
+    extension({ registerProvider: (_id: string, config: unknown) => (provider = config) } as any);
+    return provider;
+}
+
 async function refreshWithConsoleModels(ids: string[]) {
     globalThis.fetch = (async () =>
         Response.json({
@@ -30,10 +44,7 @@ async function refreshWithConsoleModels(ids: string[]) {
             has_more: false,
         })) as unknown as typeof fetch;
 
-    let provider: any;
-    const { default: extension } = await import("./index.js");
-    extension({ registerProvider: (_id: string, config: unknown) => (provider = config) } as any);
-
+    const provider = await registerExtension();
     return provider.refreshModels({
         credential: { type: "api_key", key: "sk-ant-test" },
         allowNetwork: true,
@@ -49,5 +60,13 @@ test("prices a refreshed console model from pi's built-in anthropic catalog", as
         output: 50,
         cacheRead: 1,
         cacheWrite: 12.5,
+    });
+});
+
+test("the models list the extension registers gives claude-opus-4-7 the host compat", async () => {
+    const provider = await registerExtension();
+
+    expect(provider.models.find((m: { id: string }) => m.id === "claude-opus-4-7")?.compat).toEqual({
+        forceAdaptiveThinking: true,
     });
 });
